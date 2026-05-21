@@ -69,6 +69,47 @@ OrganicMapsApi.showPointsOnMap(this, "Capitals of the World", points)
 
 If Organic Maps is not installed, the library shows a download dialog instead of crashing.
 
+## Build a multi-stop route with a deep link
+
+The library wraps the point-selection API. Route planning links can be opened directly with an `Intent`. These v2 examples require a build containing [organicmaps/organicmaps#12678](https://github.com/organicmaps/organicmaps/pull/12678).
+
+**Java**
+
+```java
+void openDeliveryRoute()
+{
+  final Uri uri = Uri.parse(
+      "om://v2/dir"
+          + "?origin=52.5200,13.4050"
+          + "&origin_name=Warehouse%20Berlin"
+          + "&destination=52.5163,13.3777"
+          + "&destination_name=Customer"
+          + "&waypoints=52.5304,13.3850%7C52.5450,13.3920"
+          + "&waypoint_names=Pickup%201%7CPickup%202"
+          + "&mode=drive");
+  startActivity(new Intent(Intent.ACTION_VIEW, uri));
+}
+```
+
+**Kotlin**
+
+```kotlin
+val uri = Uri.parse(
+    "om://v2/dir"
+        + "?origin=52.5200,13.4050"
+        + "&origin_name=Warehouse%20Berlin"
+        + "&destination=52.5163,13.3777"
+        + "&destination_name=Customer"
+        + "&waypoints=52.5304,13.3850%7C52.5450,13.3920"
+        + "&waypoint_names=Pickup%201%7CPickup%202"
+        + "&mode=drive")
+startActivity(Intent(Intent.ACTION_VIEW, uri))
+```
+
+Use `om://v2/nav` to start navigation from the user's current position when the route is ready. Navigation ignores `origin`, including an explicit coordinate. Use `/v2/dir` to preview a route from a specified origin.
+
+For example, `om://v2/nav?destination=52.5163,13.3777&waypoints=52.5304,13.3850%7C52.5450,13.3920&mode=drive` starts a route through both stops from the current position.
+
 ## Round-trip: let the user pick a point
 
 Register an `ActivityResultLauncher` and launch a `MapRequest` (or `CrosshairRequest`) with pick-point mode enabled.
@@ -158,7 +199,7 @@ pickPoint.launch(intent)
 
 #### Which versions of Organic Maps support this API?
 
-All versions since 2022-07-26.
+The point-selection API is supported by all versions since 2022-07-26. Route API v2 requires the build described in the multi-stop example above.
 
 #### What happens if Organic Maps is not installed?
 
