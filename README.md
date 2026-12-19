@@ -106,9 +106,28 @@ val uri = Uri.parse(
 startActivity(Intent(Intent.ACTION_VIEW, uri))
 ```
 
-Use `om://v2/nav` to start navigation from the user's current position when the route is ready. Navigation ignores `origin`, including an explicit coordinate. Use `/v2/dir` to preview a route from a specified origin.
+Use `om://v2/dir` to preview a route from a specified `origin`. Omit `origin` to
+preview from My Position. Use `om://v2/nav` to request navigation from My Position.
+The navigation request ignores `origin`. Navigation starts when the route is ready
+and the user has accepted the routing disclaimer. Editing the route cancels
+automatic start.
 
-For example, `om://v2/nav?destination=52.5163,13.3777&waypoints=52.5304,13.3850%7C52.5450,13.3920&mode=drive` starts a route through both stops from the current position.
+Public transit always opens a preview, even with `/v2/nav`.
+If the route requires My Position and the current position is unavailable,
+grant location access if needed and reopen the link after a fix is available.
+Receiving a fix alone does not retry the route.
+
+Request driving navigation through two stops from My Position.
+
+```text
+om://v2/nav?destination=52.5163,13.3777&waypoints=52.5304,13.3850%7C52.5450,13.3920&mode=drive
+```
+
+Open a public transit preview from My Position.
+
+```text
+om://v2/nav?destination=52.5163,13.3777&mode=transit
+```
 
 ## Round-trip: let the user pick a point
 
