@@ -108,14 +108,14 @@ startActivity(Intent(Intent.ACTION_VIEW, uri))
 
 Use `om://v2/dir` to preview a route from a specified `origin`. Omit `origin` to
 preview from My Position. Use `om://v2/nav` to request navigation from My Position.
-The navigation request ignores `origin`. Navigation starts when the route is ready
-and the user has accepted the routing disclaimer. Editing the route cancels
-automatic start.
+A navigation request ignores a fixed `origin` and its `origin_name`. Navigation
+starts when the route is ready and the user has accepted the routing disclaimer.
+Editing the route cancels automatic start.
 
 Public transit always opens a preview, even with `/v2/nav`.
-If the route requires My Position and the current position is unavailable,
-grant location access if needed and reopen the link after a fix is available.
-Receiving a fix alone does not retry the route.
+If the app is acquiring My Position, it waits up to 30 seconds for a fix.
+Keep the app open while it waits. If location is unavailable or the wait
+expires, grant location access if needed and reopen the link once you have a fix.
 
 Request driving navigation through two stops from My Position.
 
